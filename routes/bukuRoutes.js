@@ -1,9 +1,9 @@
-const express = require('express');
-const router = express.Router();
+const router = require('express').Router();
+const buku = require('../controllers/bukuController');
 
-const bukuController = require('../controllers/bukuController');
-
-// Menampilkan daftar buku
-router.get('/', bukuController.index);
+router.get('/', buku.index);
+router.post('/buku', buku.simpan);
+router.put('/buku/:id', buku.simpan);
+router.delete('/buku/:id', buku.simpan);
 
 module.exports = router;

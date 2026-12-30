@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="/css/style.css">
 
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="/css/buku.css">
 </head>
 
 <body>
@@ -312,7 +313,7 @@
 
                     </div>
 
-                    <button class="btn-add" disabled>
+                    <button class="btn-add">
 
                         <i data-lucide="plus" width="17"></i>
 
@@ -346,7 +347,7 @@
 
                         <% daftarBuku.forEach((buku, index) => { %>
 
-                        <tr class="book-row">
+                        <tr class="book-row" data-buku="<%= JSON.stringify(buku) %>">
 
                             <td class="number">
                                 <%= index + 1 %>
@@ -398,7 +399,7 @@
                                         class="btn-edit"
                                         aria-label="Edit buku"
                                         title="Edit buku"
-                                        disabled>
+                                       >
 
                                         <i data-lucide="pencil"
                                            width="16"></i>
@@ -409,7 +410,7 @@
                                         class="btn-delete"
                                         aria-label="Hapus buku"
                                         title="Hapus buku"
-                                        disabled>
+                                       >
 
                                         <i data-lucide="trash-2"
                                            width="16"></i>
@@ -530,5 +531,27 @@
 
     </script>
 
+    <dialog id="popupBuku" aria-labelledby="modalTitle">
+        <form id="formBuku">
+            <h2 id="modalTitle">Tambah Buku</h2>
+            <fieldset>
+                <label>Judul buku<input name="judul" maxlength="150" required></label>
+                <label>Penulis<input name="penulis" maxlength="100" required></label>
+                <label>Penerbit<input name="penerbit" maxlength="100" required></label>
+                <div class="angka">
+                    <label>Tahun terbit<input name="tahun_terbit" type="number" min="1" max="9999" required></label>
+                    <label>Stok<input name="stok" type="number" min="0" max="2147483647" required></label>
+                </div>
+            </fieldset>
+            <p id="pesanHapus" hidden></p>
+            <p id="masalah" role="alert"></p>
+            <div class="kontrol">
+                <button type="button" id="batal">Batal</button>
+                <button type="submit" id="simpan">Simpan</button>
+            </div>
+        </form>
+    </dialog>
+    <div id="notifikasi" role="status" hidden></div>
+    <script src="/js/buku.js"></script>
 </body>
 </html>
