@@ -1,0 +1,23 @@
+button:enabled { cursor:pointer }
+#popupBuku {
+    margin:auto; width:min(440px,92vw); max-height:90dvh; overflow:auto;
+    background:#fffaf6; color:#60434b; border:1px solid #ebccd6;
+    border-radius:24px; box-shadow:0 22px 90px #54263c33; padding:28px;
+}
+#popupBuku::backdrop {background:#4d293956; backdrop-filter:blur(3px)}
+#popupBuku h2 {font:600 26px 'Playfair Display',serif;color:#823e53;margin-bottom:20px}
+#popupBuku h2::before {content:'♡ ';color:#b96b80}
+#popupBuku fieldset {border:0;min-width:0}
+#popupBuku label {display:block;font-size:14px;font-weight:700;margin-bottom:13px;min-width:0}
+#popupBuku input {display:block;width:100%;margin-top:5px;border:1px solid #dfbfc9;
+    background:white;padding:11px 13px;border-radius:12px;color:#60434b;font-size:16px}
+#popupBuku input:focus {outline:2px solid #c47e94}
+.angka {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kontrol {display:flex;gap:12px;justify-content:flex-end;margin-top:16px}
+.kontrol button {padding:11px 20px;border:0;border-radius:12px;font-weight:700;background:#f7e6e8;color:#823e53}
+#simpan {background:#984960;color:white}
+.kontrol button:disabled {opacity:.6}
+#masalah {color:#a02e4a;font-size:14px}
+#pesanHapus {overflow-wrap:anywhere;line-height:1.6}
+#notifikasi {position:fixed;right:4vw;bottom:24px;max-width:92vw;z-index:10;background:#76394e;color:white;
+    padding:14px 22px;border-radius:16px;box-shadow:0 10px 30px #54263c29}
